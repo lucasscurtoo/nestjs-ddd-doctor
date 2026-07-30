@@ -195,7 +195,10 @@ if (flags.json) {
 
 // ── Report + AI handoff ───────────────────────────────────────────────────────
 
-banner(srcLabel, profile, structure);
+const counts = { high: 0, med: 0, low: 0 };
+for (const f of visible) counts[f.rule.sev]++;
+
+await banner(srcLabel, profile, structure, score, counts);
 printReport(visible, score);
 if (suppressedCount > 0) {
   console.log(dim(`(${suppressedCount} pre-existing findings baselined in ${BASELINE_FILE} — showing only new ones)\n`));

@@ -2,37 +2,43 @@
 
 Zero-dependency architecture check-up for NestJS projects with DDD leanings — in the spirit of [react-doctor](https://react.doctor), but for your API's layer boundaries.
 
-Run it, get a check-up from the botsito 🤖, a graded report of where your architecture is leaking, and a one-keystroke handoff to your AI of choice to fix it:
+Run it, read your codebase's vitals 🫀, get a graded report of where your architecture is leaking, and a one-keystroke handoff to your AI of choice to fix it:
 
 ```
 $ npx nestjs-ddd-doctor
 
-        .----.
-       ( @  @ )
-        \ -- /          nestjs-ddd-doctor
-     .--'----'--.       NestJS architecture check-up
-    /|    ++    |\
-   d |    ++    | b     patient: apps/api/src
-     |  .----.  |       profile: pragmatic
-     |__|    |__|
-        | () |
-        '----'
+  nestjs-ddd-doctor · NestJS architecture check-up
 
-🔴 controller-db — Controller accesses the database directly (move it to a service/repository) (6)
-   apps/api/src/whatsapp/bot-config.controller.ts:2
-   apps/api/src/whatsapp/whatsapp.controller.ts:18
-   ...
+  ┌──────────────────────────┐   52/100   D · Poor
+  │ ╌╱╲╌╌╱╲╌╌╱╲╌╌╌╌╌╌╌╌╌╌╌╌╌ │   ▰▰▰▰▰▰▰▰▰▰▰▰▰▱▱▱▱▱▱▱▱▱▱▱
+  └──────────────────────────┘   🔴 7  🟠 1  🟡 0
 
-🟠 controller-logic — Business logic in controller (dense branching — extract to a service) (1)
-   apps/api/src/whatsapp/whatsapp.controller.ts:43
+  patient   apps/api/src
+  profile   pragmatic
+  structure 3/7 modules DDD-shaped (domain/ + application/)
 
-Grade: D   Score: 52/100  (🔴 4 × -10   🟠 2 × -4   🟡 0 × -1)
-Needs treatment. Start with the 🔴 findings.
+  🔴 CRITICAL ──────────────────────────────────────────────────────── 7 findings
+
+  controller-db ×6
+  Controller accesses the database directly (move it to a service/repository)
+    apps/api/src/whatsapp/bot-config.controller.ts:2
+    apps/api/src/whatsapp/whatsapp.controller.ts:18
+    … +4 more (--json for the full list)
+
+  🟠 WARNING ────────────────────────────────────────────────────────── 1 finding
+
+  controller-logic ×1
+  Business logic in controller (dense branching — extract to a service)
+    apps/api/src/whatsapp/whatsapp.controller.ts:43
+
+  ──────────────────────────────────────────────────────────────────────────────
+  Needs treatment. Start with the 🔴 findings.
+  score = 100 − per-rule log-damped penalty
 
 Fix with AI?  [1] Claude Code   [2] Codex   [3] Copy prompt   [enter] skip
 ```
 
-No install, no dependencies, one `npx`. Node ≥ 20. Colored output on TTYs (respects `NO_COLOR`); plain text when piped. In a monorepo with no `./src` it auto-detects the NestJS source dir by looking for `*.controller.ts` files (e.g. `apps/api/src`).
+No install, no dependencies, one `npx`. Node ≥ 20. Colored output on TTYs (respects `NO_COLOR`); plain text when piped. The vitals monitor beats live while the score bar fills — set `NO_ANIMATION=1` for a single static frame (piped/CI output is static already). In a monorepo with no `./src` it auto-detects the NestJS source dir by looking for `*.controller.ts` files (e.g. `apps/api/src`).
 
 ## Usage
 
