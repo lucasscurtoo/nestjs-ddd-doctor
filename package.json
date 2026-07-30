@@ -5,6 +5,9 @@
   "bin": {
     "nestjs-ddd-doctor": "bin/nestjs-ddd-doctor.mjs"
   },
+  "scripts": {
+    "test": "node --test test/"
+  },
   "type": "module",
   "files": [
     "bin",
